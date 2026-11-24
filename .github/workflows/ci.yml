@@ -16,10 +16,13 @@ jobs:
   test:
     name: test (py${{ matrix.python }})
     runs-on: ubuntu-latest
+    # Package still declares requires-python >= 3.9, but ubuntu-latest is now 26.04
+    # and setup-python no longer provides a 3.9 build for that image, so the matrix
+    # no longer includes 3.9.
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.12"]
+        python: ["3.12"]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
